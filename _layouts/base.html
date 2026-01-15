@@ -1,0 +1,43 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ page.title | default: site.title }} · {{ site.title }}</title>
+    {% if site.description %}
+    <meta name="description" content="{{ site.description }}" />
+    {% endif %}
+    {% seo %}
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        {% if site.subtitle %}
+        <p class="site-subtitle">{{ site.subtitle }}</p>
+        {% endif %}
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        {% for item in site.navigation %}
+        {% assign item_url = item.url | relative_url %}
+        <a href="{{ item_url }}" class="{% if item_url == page.url %}active{% endif %}">{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </header>
+    <main class="site-main" id="content">
+      {{ content }}
+    </main>
+    <footer class="site-footer">
+      <p>© {{ site.time | date: '%Y' }} {{ site.author.name }} · <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></p>
+      <p class="footer-links">
+        <a href="{{ site.social_links.github }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="{{ site.social_links.rss | relative_url }}">RSS</a>
+      </p>
+    </footer>
+  </body>
+</html>
